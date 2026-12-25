@@ -1,0 +1,24 @@
+{
+  "comments": [
+    {
+      "id": "csample01",
+      "page": "01-mobile-app",
+      "frame": "02-home.html",
+      "x": 318,
+      "y": 232,
+      "resolved": false,
+      "messages": [
+        {
+          "from": "user",
+          "text": "Can the balance card show the change of this month?",
+          "at": "2026-12-20T09:12:00Z"
+        },
+        {
+          "from": "agent",
+          "text": "Done. The green label below the amount shows it.",
+          "at": "2026-12-20T09:14:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Development only: a fake `sadeem` CLI for `worker.py`. It talks to `dev/serve.py`."""
+import json
+import os
+import sys
+import urllib.request
+
+BUS = os.environ.get("NIGMA_DEV_BUS", "http://127.0.0.1:5311")
+args = sys.argv[1:]
+
+
+def post(path, body):
+    req = urllib.request.Request(BUS + path, data=json.dumps(body).encode(), method="POST")
+    return urllib.request.urlopen(req, timeout=5).read()
+
+
+if args[:1] == ["pub"]:
+    rest = [a for a in args[1:] if a != "--json"]
+    post("/__bus/pub", {"topic": rest[0], "data": json.loads(rest[1]) if len(rest) > 1 else {},
+                        "origin": "program", "session": os.environ.get("SADEEM_SESSION_ID", "dev00000")})
+elif args[:1] == ["sub"]:
+    # The worker asks for `nigma.*`. The bus of `serve.py` takes a prefix.
+    prefix = args[1].rstrip("*") if len(args) > 1 else ""
+    with urllib.request.urlopen(BUS + "/__bus/sub?plain=1&prefix=" + prefix) as r:
+        for line in r:
+            if line.strip():
+                sys.stdout.write(line.decode())
+                sys.stdout.flush()
+elif args[:2] == ["session", "ls"]:
+    path = os.environ.get("NIGMA_DEV_SESSIONS")
+    print(open(path).read() if path and os.path.exists(path) else "[]")
+elif args[:2] == ["session", "prompt"]:
+    post("/__bus/pub", {"topic": "dev.prompt", "data": {"session": args[2], "text": " ".join(args[3:])}})
+else:
+    sys.exit(2)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="nigma" content="390x844">
+<title>Home</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; background: #f6f4ef; color: #14181f; overflow: hidden; position: relative; -webkit-font-smoothing: antialiased; }
+  .status { display: flex; justify-content: space-between; padding: 18px 30px 0; font-size: 15px; font-weight: 600; }
+  .status i { display: inline-block; width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; top: 3px; }
+  .status i::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 22px 24px 0; }
+  .av { width: 42px; height: 42px; border-radius: 50%; background: #0c3b33; color: #d7f36b; display: grid; place-items: center; font-weight: 650; font-size: 15px; }
+  .top div { flex: 1; }
+  .top small { display: block; color: #6b7280; font-size: 13px; }
+  .top b { font-size: 16px; font-weight: 650; }
+  .bell { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid #e7e3d8; position: relative; }
+  .bell::after { content: ""; position: absolute; right: 11px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #e2603f; border: 2px solid #fff; }
+  .hero { margin: 22px 24px 0; padding: 22px; border-radius: 26px; background: #0c3b33; color: #f4f1e8; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; right: -70px; top: -90px; background: rgba(215, 243, 107, 0.14); }
+  .hero small { font-size: 13px; color: rgba(244, 241, 232, 0.7); }
+  .hero h2 { font-size: 38px; letter-spacing: -0.03em; margin-top: 4px; font-weight: 700; }
+  .hero h2 span { color: rgba(244, 241, 232, 0.55); }
+  .up { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(215, 243, 107, 0.16); color: #d7f36b; font-size: 12px; font-weight: 600; }
+  .acts { display: flex; gap: 10px; margin-top: 20px; }
+  .acts span { flex: 1; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  .acts span:first-child { background: #d7f36b; color: #0c3b33; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 24px 10px; }
+  .row b { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+  .row a { font-size: 14px; color: #0e7c66; font-weight: 600; }
+  .tx { display: flex; align-items: center; gap: 14px; margin: 0 24px; padding: 13px 0; border-bottom: 1px solid #e7e3d8; }
+  .tx i { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 16px; }
+  .tx div { flex: 1; }
+  .tx b { display: block; font-size: 15px; font-weight: 600; }
+  .tx small { font-size: 13px; color: #6b7280; }
+  .tx em { font-style: normal; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tx em.in { color: #0e7c66; }
+  .tab { position: absolute; left: 20px; right: 20px; bottom: 26px; height: 66px; border-radius: 24px; background: #14181f; display: flex; align-items: center; justify-content: space-around; color: rgba(255, 255, 255, 0.5); font-size: 12px; font-weight: 600; }
+  .tab span.on { color: #14181f; background: #d7f36b; padding: 10px 18px; border-radius: 16px; }
+</style>
+</head>
+<body>
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="top"><span class="av">LM</span><div><small>Good morning</small><b>Layla Mansour</b></div><span class="bell"></span></div>
+  <div class="hero">
+    <small>Total balance</small>
+    <h2>$15,684<span>.55</span></h2>
+    <span class="up">+ $420.10 this month</span>
+    <div class="acts"><span>Send</span><span>Request</span><span>Top up</span></div>
+  </div>
+  <div class="row"><b>Recent</b><a>See all</a></div>
+  <div class="tx"><i style="background:#fde8df;color:#c2410c">B</i><div><b>Blue Bottle Coffee</b><small>Today, 8:12</small></div><em>- $6.40</em></div>
+  <div class="tx"><i style="background:#dff5ec;color:#0e7c66">S</i><div><b>Salary, Northwind</b><small>Yesterday</small></div><em class="in">+ $4,250.00</em></div>
+  <div class="tx"><i style="background:#e6e9ff;color:#4338ca">M</i><div><b>Metro pass</b><small>Mon, 18:40</small></div><em>- $32.00</em></div>
+  <div class="tx" style="border:0"><i style="background:#fdf3c8;color:#a16207">G</i><div><b>Green Grocer</b><small>Sun, 11:05</small></div><em>- $58.23</em></div>
+  <div class="tab"><span class="on">Home</span><span>Cards</span><span>Insights</span><span>Profile</span></div>
+</body>
+</html>

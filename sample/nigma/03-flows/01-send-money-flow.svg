@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Inter, -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif">
+  <title>Send money flow</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#6b7280"/></marker>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#e2ded2"/></pattern>
+  </defs>
+  <rect width="1200" height="560" fill="#fbfaf6"/>
+  <rect width="1200" height="560" fill="url(#dots)"/>
+  <text x="48" y="64" font-size="24" font-weight="700" fill="#14181f" letter-spacing="-0.5">Send money</text>
+  <text x="48" y="90" font-size="14" fill="#6b7280">From the Home screen to a sent payment</text>
+  <g fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#a)">
+    <path d="M228 260h62"/><path d="M470 260h62"/><path d="M612 206v-34a12 12 0 0 1 12-12h148"/><path d="M612 314v34a12 12 0 0 0 12 12h148"/><path d="M952 160h62"/><path d="M862 400v46a12 12 0 0 1-12 12H392a12 12 0 0 1-12-12v-140" stroke-dasharray="5 6"/>
+  </g>
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="48" y="220" width="180" height="80" rx="16" fill="#0c3b33"/><text x="138" y="256" fill="#f4f1e8">Home</text><text x="138" y="278" font-size="12" font-weight="400" fill="#b8cdc6">Tap "Send"</text>
+    <rect x="290" y="220" width="180" height="80" rx="16" fill="#fff" stroke="#e0dccf"/><text x="380" y="256" fill="#14181f">Choose a person</text><text x="380" y="278" font-size="12" font-weight="400" fill="#6b7280">Recent or search</text>
+    <path d="M660 206 740 260 660 314 580 260Z" fill="#d7f36b" transform="translate(-48 0)"/><text x="612" y="256" fill="#0c3b33">Amount</text><text x="612" y="276" font-size="12" font-weight="400" fill="#33524a">in balance?</text>
+    <rect x="772" y="120" width="180" height="80" rx="16" fill="#fff" stroke="#e0dccf"/><text x="862" y="156" fill="#14181f">Confirm</text><text x="862" y="178" font-size="12" font-weight="400" fill="#6b7280">Face ID</text>
+    <rect x="772" y="320" width="180" height="80" rx="16" fill="#fff" stroke="#e2603f"/><text x="862" y="356" fill="#c2410c">Top up first</text><text x="862" y="378" font-size="12" font-weight="400" fill="#6b7280">Not enough money</text>
+    <rect x="1014" y="120" width="140" height="80" rx="40" fill="#0e7c66"/><text x="1084" y="166" fill="#fff">Sent</text>
+  </g>
+  <g font-size="12" font-weight="600" fill="#6b7280"><text x="632" y="150">Yes</text><text x="632" y="384">No</text><text x="560" y="476">Back with a new balance</text></g>
+</svg>

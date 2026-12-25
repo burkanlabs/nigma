@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="nigma" content="390x844">
+<title>Send money</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; background: #f6f4ef; color: #14181f; overflow: hidden; position: relative; -webkit-font-smoothing: antialiased; }
+  .status { display: flex; justify-content: space-between; padding: 18px 30px 0; font-size: 15px; font-weight: 600; }
+  .status i { display: inline-block; width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; top: 3px; }
+  .status i::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+  .nav { display: flex; align-items: center; padding: 22px 24px 0; font-size: 17px; font-weight: 650; }
+  .nav span { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid #e7e3d8; display: grid; place-items: center; font-size: 20px; font-weight: 400; }
+  .nav b { flex: 1; text-align: center; margin-right: 42px; font-weight: 650; }
+  .to { display: flex; align-items: center; gap: 12px; margin: 24px 24px 0; padding: 12px 14px; border-radius: 20px; background: #fff; border: 1px solid #e7e3d8; }
+  .to i { width: 44px; height: 44px; border-radius: 50%; background: #e6e9ff; color: #4338ca; display: grid; place-items: center; font-style: normal; font-weight: 650; }
+  .to div { flex: 1; }
+  .to b { display: block; font-size: 15px; font-weight: 600; }
+  .to small { color: #6b7280; font-size: 13px; }
+  .to em { font-style: normal; color: #0e7c66; font-weight: 600; font-size: 14px; }
+  .amt { text-align: center; margin-top: 44px; }
+  .amt h1 { font-size: 64px; letter-spacing: -0.04em; font-weight: 700; }
+  .amt h1 span { color: #9ca3af; }
+  .amt small { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 99px; background: #ebe7dc; color: #4b5563; font-size: 13px; font-weight: 500; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin: 40px 34px 0; }
+  .pad span { height: 62px; display: grid; place-items: center; font-size: 26px; font-weight: 500; border-radius: 18px; }
+  .cta { position: absolute; left: 24px; right: 24px; bottom: 44px; height: 58px; border-radius: 18px; background: #0c3b33; color: #d7f36b; font-size: 17px; font-weight: 650; display: grid; place-items: center; }
+</style>
+</head>
+<body>
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="nav"><span>‹</span><b>Send money</b></div>
+  <div class="to"><i>OK</i><div><b>Omar Khalil</b><small>@omar · Pebble</small></div><em>Change</em></div>
+  <div class="amt"><h1><span>$</span>240<span>.00</span></h1><small>Balance after: $2,964.55</small></div>
+  <div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>.</span><span>0</span><span>⌫</span></div>
+  <div class="cta">Send $240.00</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="nigma" content="390x844">
+<title>Insights</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; background: #f6f4ef; color: #14181f; overflow: hidden; position: relative; -webkit-font-smoothing: antialiased; }
+  .status { display: flex; justify-content: space-between; padding: 18px 30px 0; font-size: 15px; font-weight: 600; }
+  .status i { display: inline-block; width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; top: 3px; }
+  .status i::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+  h1 { padding: 24px 24px 0; font-size: 30px; letter-spacing: -0.03em; }
+  .seg { display: flex; margin: 18px 24px 0; padding: 4px; border-radius: 14px; background: #ebe7dc; font-size: 14px; font-weight: 600; color: #6b7280; }
+  .seg span { flex: 1; text-align: center; padding: 9px 0; border-radius: 11px; }
+  .seg .on { background: #fff; color: #14181f; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+  .card { margin: 18px 24px 0; padding: 20px; border-radius: 24px; background: #fff; border: 1px solid #e7e3d8; }
+  .card small { color: #6b7280; font-size: 13px; }
+  .card h2 { font-size: 32px; letter-spacing: -0.03em; margin-top: 2px; }
+  .card h2 em { font-style: normal; font-size: 13px; font-weight: 600; color: #0e7c66; background: #dff5ec; padding: 3px 8px; border-radius: 99px; letter-spacing: 0; vertical-align: 6px; margin-left: 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 20px; }
+  .bars div { flex: 1; border-radius: 9px; background: #e3eee9; position: relative; }
+  .bars div.on { background: #0c3b33; }
+  .bars div.on::before { content: "$642"; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); background: #14181f; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; }
+  .days { display: flex; gap: 10px; margin-top: 8px; font-size: 12px; color: #9ca3af; }
+  .days span { flex: 1; text-align: center; }
+  h3 { padding: 24px 24px 4px; font-size: 18px; letter-spacing: -0.01em; }
+  .cat { display: flex; align-items: center; gap: 14px; margin: 0 24px; padding: 12px 0; }
+  .cat i { width: 12px; height: 12px; border-radius: 4px; }
+  .cat div { flex: 1; }
+  .cat b { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+  .cat u { display: block; height: 6px; border-radius: 3px; background: #ebe7dc; margin-top: 8px; overflow: hidden; text-decoration: none; }
+  .cat u s { display: block; height: 100%; border-radius: 3px; }
+  .tab { position: absolute; left: 20px; right: 20px; bottom: 26px; height: 66px; border-radius: 24px; background: #14181f; display: flex; align-items: center; justify-content: space-around; color: rgba(255, 255, 255, 0.5); font-size: 12px; font-weight: 600; }
+  .tab span.on { color: #14181f; background: #d7f36b; padding: 10px 18px; border-radius: 16px; }
+</style>
+</head>
+<body>
+  <div class="status"><span>9:41</span><i></i></div>
+  <h1>Insights</h1>
+  <div class="seg"><span class="on">Week</span><span>Month</span><span>Year</span></div>
+  <div class="card">
+    <small>Spent this week</small>
+    <h2>$1,284.60 <em>- 12%</em></h2>
+    <div class="bars"><div style="height:42%"></div><div style="height:58%"></div><div style="height:35%"></div><div class="on" style="height:80%"></div><div style="height:50%"></div><div style="height:66%"></div><div style="height:28%"></div></div>
+    <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+  </div>
+  <h3>Categories</h3>
+  <div class="cat"><i style="background:#0c3b33"></i><div><b>Home and bills <span>$540</span></b><u><s style="width:72%;background:#0c3b33"></s></u></div></div>
+  <div class="cat"><i style="background:#9bd45a"></i><div><b>Food <span>$398</span></b><u><s style="width:54%;background:#9bd45a"></s></u></div></div>
+  <div class="cat"><i style="background:#e2603f"></i><div><b>Transport <span>$212</span></b><u><s style="width:30%;background:#e2603f"></s></u></div></div>
+  <div class="tab"><span>Home</span><span>Cards</span><span class="on">Insights</span><span>Profile</span></div>
+</body>
+</html>

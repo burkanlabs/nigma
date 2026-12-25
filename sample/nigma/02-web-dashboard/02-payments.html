@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="nigma" content="1440x900">
+<title>Payments</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1440px; height: 900px; font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; font-size: 14px; background: #f6f4ef; color: #14181f; overflow: hidden; display: flex; -webkit-font-smoothing: antialiased; }
+  aside { width: 240px; background: #0c3b33; color: rgba(244, 241, 232, 0.7); padding: 28px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #f4f1e8; font-size: 18px; font-weight: 700; padding: 0 10px 26px; letter-spacing: -0.02em; }
+  .logo i { width: 28px; height: 28px; border-radius: 9px; background: #d7f36b; }
+  aside a { padding: 10px 12px; border-radius: 10px; font-weight: 500; display: flex; justify-content: space-between; }
+  aside a.on { background: rgba(255, 255, 255, 0.1); color: #f4f1e8; }
+  aside a em { font-style: normal; font-size: 12px; background: #d7f36b; color: #0c3b33; padding: 1px 7px; border-radius: 99px; font-weight: 650; }
+  aside small { margin: 22px 12px 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .me { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); color: #f4f1e8; }
+  .me i { width: 34px; height: 34px; border-radius: 50%; background: #d7f36b; color: #0c3b33; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; }
+  .me span { font-size: 12px; opacity: 0.6; display: block; }
+  main { flex: 1; padding: 30px 36px; min-width: 0; }
+  header { display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 26px; letter-spacing: -0.03em; flex: 1; }
+  .btn { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid #e0dccf; background: #fff; display: grid; place-items: center; font-weight: 600; }
+  .btn.p { background: #0c3b33; border-color: #0c3b33; color: #d7f36b; }
+  .bar { display: flex; gap: 10px; margin-top: 24px; align-items: center; }
+  .search { flex: 1; height: 42px; border-radius: 12px; background: #fff; border: 1px solid #e0dccf; display: flex; align-items: center; padding: 0 14px; color: #9ca3af; }
+  .tabs { display: flex; padding: 4px; border-radius: 12px; background: #ebe7dc; font-weight: 600; color: #6b7280; }
+  .tabs span { padding: 7px 14px; border-radius: 9px; }
+  .tabs .on { background: #fff; color: #14181f; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+  .panel { background: #fff; border: 1px solid #e7e3d8; border-radius: 20px; margin-top: 18px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: #9ca3af; font-weight: 600; padding: 14px 22px; background: #fbfaf6; border-bottom: 1px solid #e7e3d8; }
+  td { padding: 15px 22px; border-bottom: 1px solid #f0ede4; }
+  tr:last-child td { border: 0; }
+  td i { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-style: normal; font-weight: 700; font-size: 12px; margin-right: 12px; vertical-align: middle; }
+  td b { font-weight: 600; }
+  td.m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: #6b7280; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .s { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+  .s::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0e7c66; }
+  .s.w::before { background: #d39a17; }
+  .s.f::before { background: #d9482b; }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; color: #6b7280; }
+  .foot div { display: flex; gap: 8px; }
+  .foot .btn { height: 36px; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="logo"><i></i>Pebble</div>
+    <a>Overview</a><a class="on">Payments <em>12</em></a><a>Customers</a><a>Invoices</a><a>Cards</a>
+    <small>Workspace</small>
+    <a>Team</a><a>Developers</a><a>Settings</a>
+    <div class="me"><i>LM</i><div>Layla Mansour<span>Northwind LLC</span></div></div>
+  </aside>
+  <main>
+    <header><h1>Payments</h1><div class="btn">Export</div><div class="btn p">New payment</div></header>
+    <div class="bar"><div class="search">Search by customer, amount or ID</div><div class="tabs"><span class="on">All</span><span>Paid</span><span>Pending</span><span>Failed</span></div><div class="btn">Filters</div></div>
+    <div class="panel">
+      <table>
+        <tr><th>Customer</th><th>ID</th><th>Method</th><th>Date</th><th>Status</th><th class="n">Amount</th></tr>
+        <tr><td><i style="background:#e6e9ff;color:#4338ca">AC</i><b>Acme Studio</b></td><td class="m">pay_8Kx2Lm</td><td>Card •• 4242</td><td>14 Dec, 09:12</td><td><span class="s">Paid</span></td><td class="n">$4,200.00</td></tr>
+        <tr><td><i style="background:#dff5ec;color:#0e7c66">HB</i><b>Harbor Books</b></td><td class="m">pay_8Kx1Qa</td><td>Bank transfer</td><td>14 Dec, 08:40</td><td><span class="s">Paid</span></td><td class="n">$129.00</td></tr>
+        <tr><td><i style="background:#fde8df;color:#c2410c">KM</i><b>Kite Mobility</b></td><td class="m">pay_8Kw9Tz</td><td>Card •• 1881</td><td>13 Dec, 17:25</td><td><span class="s w">Pending</span></td><td class="n">$12,870.00</td></tr>
+        <tr><td><i style="background:#fdf3c8;color:#a16207">SL</i><b>Sun Labs</b></td><td class="m">pay_8Kw7Bd</td><td>Wallet</td><td>13 Dec, 14:02</td><td><span class="s">Paid</span></td><td class="n">$900.00</td></tr>
+        <tr><td><i style="background:#e3eee9;color:#0c3b33">NV</i><b>Nova Foods</b></td><td class="m">pay_8Kw3Hr</td><td>Card •• 0093</td><td>13 Dec, 11:48</td><td><span class="s f">Failed</span></td><td class="n">$2,314.50</td></tr>
+        <tr><td><i style="background:#e6e9ff;color:#4338ca">OR</i><b>Orbit Travel</b></td><td class="m">pay_8Kv8Nc</td><td>Bank transfer</td><td>12 Dec, 19:30</td><td><span class="s">Paid</span></td><td class="n">$7,640.00</td></tr>
+        <tr><td><i style="background:#dff5ec;color:#0e7c66">PG</i><b>Pine and Grain</b></td><td class="m">pay_8Kv2Ys</td><td>Card •• 7710</td><td>12 Dec, 10:05</td><td><span class="s">Paid</span></td><td class="n">$318.75</td></tr>
+        <tr><td><i style="background:#fde8df;color:#c2410c">RD</i><b>Red Door Cafe</b></td><td class="m">pay_8Ku6Wp</td><td>Wallet</td><td>11 Dec, 16:44</td><td><span class="s w">Pending</span></td><td class="n">$1,050.00</td></tr>
+        <tr><td><i style="background:#fdf3c8;color:#a16207">TF</i><b>Tidal Fitness</b></td><td class="m">pay_8Ku1Ea</td><td>Card •• 3305</td><td>11 Dec, 09:20</td><td><span class="s">Paid</span></td><td class="n">$560.00</td></tr>
+      </table>
+    </div>
+    <div class="foot"><span>1 to 9 of 1,284</span><div><div class="btn">Previous</div><div class="btn">Next</div></div></div>
+  </main>
+</body>
+</html>

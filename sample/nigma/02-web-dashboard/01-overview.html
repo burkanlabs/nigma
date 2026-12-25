@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="nigma" content="1440x900">
+<title>Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1440px; height: 900px; font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; font-size: 14px; background: #f6f4ef; color: #14181f; overflow: hidden; display: flex; -webkit-font-smoothing: antialiased; }
+  aside { width: 240px; background: #0c3b33; color: rgba(244, 241, 232, 0.7); padding: 28px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #f4f1e8; font-size: 18px; font-weight: 700; padding: 0 10px 26px; letter-spacing: -0.02em; }
+  .logo i { width: 28px; height: 28px; border-radius: 9px; background: #d7f36b; }
+  aside a { padding: 10px 12px; border-radius: 10px; font-weight: 500; display: flex; justify-content: space-between; }
+  aside a.on { background: rgba(255, 255, 255, 0.1); color: #f4f1e8; }
+  aside a em { font-style: normal; font-size: 12px; background: #d7f36b; color: #0c3b33; padding: 1px 7px; border-radius: 99px; font-weight: 650; }
+  aside small { margin: 22px 12px 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .me { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); color: #f4f1e8; }
+  .me i { width: 34px; height: 34px; border-radius: 50%; background: #d7f36b; color: #0c3b33; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; }
+  .me span { font-size: 12px; opacity: 0.6; display: block; }
+  main { flex: 1; padding: 30px 36px; min-width: 0; }
+  header { display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 26px; letter-spacing: -0.03em; flex: 1; }
+  header h1 small { display: block; font-size: 14px; font-weight: 400; color: #6b7280; letter-spacing: 0; margin-top: 2px; }
+  .btn { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid #e0dccf; background: #fff; display: grid; place-items: center; font-weight: 600; }
+  .btn.p { background: #0c3b33; border-color: #0c3b33; color: #d7f36b; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+  .kpi { background: #fff; border: 1px solid #e7e3d8; border-radius: 20px; padding: 20px; }
+  .kpi small { color: #6b7280; font-size: 13px; }
+  .kpi b { display: block; font-size: 30px; letter-spacing: -0.03em; margin-top: 6px; }
+  .kpi em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #dff5ec; color: #0e7c66; }
+  .kpi em.d { background: #fde8df; color: #c2410c; }
+  .kpi span { color: #9ca3af; font-size: 12px; margin-left: 6px; }
+  .kpi.hi { background: #0c3b33; border-color: #0c3b33; color: #f4f1e8; }
+  .kpi.hi small { color: rgba(244, 241, 232, 0.65); }
+  .kpi.hi em { background: rgba(215, 243, 107, 0.18); color: #d7f36b; }
+  .grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; margin-top: 18px; }
+  .panel { background: #fff; border: 1px solid #e7e3d8; border-radius: 20px; padding: 22px; }
+  .panel h2 { font-size: 16px; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; }
+  .panel h2 span { font-size: 13px; font-weight: 500; color: #6b7280; border: 1px solid #e7e3d8; border-radius: 9px; padding: 5px 10px; }
+  svg { display: block; width: 100%; margin-top: 14px; }
+  .axis { display: flex; justify-content: space-between; color: #9ca3af; font-size: 12px; margin-top: 6px; padding: 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  td { padding: 11px 0; border-bottom: 1px solid #f0ede4; }
+  tr:last-child td { border: 0; }
+  td i { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; font-style: normal; font-weight: 700; font-size: 12px; margin-right: 10px; vertical-align: middle; }
+  td:last-child { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+  td small { color: #9ca3af; display: block; font-size: 12px; margin-left: 44px; margin-top: -4px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .m { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 500; }
+  .m span { width: 110px; }
+  .m u { flex: 1; height: 8px; border-radius: 4px; background: #f0ede4; overflow: hidden; }
+  .m u s { display: block; height: 100%; border-radius: 4px; background: #0c3b33; }
+  .m b { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+  .pay { background: #0c3b33; border-color: #0c3b33; color: #f4f1e8; }
+  .pay h2 span { color: #d7f36b; border-color: rgba(255, 255, 255, 0.2); }
+  .pay strong { display: block; font-size: 34px; letter-spacing: -0.03em; margin-top: 18px; }
+  .pay p { color: rgba(244, 241, 232, 0.65); margin-top: 6px; }
+  .pay div { margin-top: 20px; height: 40px; border-radius: 12px; background: #d7f36b; color: #0c3b33; font-weight: 650; display: grid; place-items: center; }
+  .who { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .who i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 12px; }
+  .who span { flex: 1; font-weight: 600; }
+  .who small { color: #9ca3af; display: block; font-weight: 400; font-size: 12px; }
+  .who b { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="logo"><i></i>Pebble</div>
+    <a class="on">Overview</a><a>Payments <em>12</em></a><a>Customers</a><a>Invoices</a><a>Cards</a>
+    <small>Workspace</small>
+    <a>Team</a><a>Developers</a><a>Settings</a>
+    <div class="me"><i>LM</i><div>Layla Mansour<span>Northwind LLC</span></div></div>
+  </aside>
+  <main>
+    <header><h1>Overview<small>Monday, 14 December</small></h1><div class="btn">Export</div><div class="btn p">New payment</div></header>
+    <div class="kpis">
+      <div class="kpi hi"><small>Balance</small><b>$284,120</b><em>+ 8.2%</em></div>
+      <div class="kpi"><small>Volume, 30 days</small><b>$96,450</b><em>+ 12.4%</em><span>vs last month</span></div>
+      <div class="kpi"><small>Payments</small><b>1,284</b><em>+ 3.1%</em><span>vs last month</span></div>
+      <div class="kpi"><small>Failed</small><b>0.8%</b><em class="d">+ 0.2%</em><span>vs last month</span></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Volume <span>Last 30 days</span></h2>
+        <svg viewBox="0 0 640 250" fill="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7c66" stop-opacity=".22"/><stop offset="1" stop-color="#0e7c66" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#f0ede4"><path d="M0 40h640M0 100h640M0 160h640M0 220h640"/></g>
+          <path d="M0 190C40 180 60 150 100 150s60 30 100 20 60-70 100-70 60 40 100 30 60-80 100-90 100 30 140-10V250H0Z" fill="url(#g)"/>
+          <path d="M0 190C40 180 60 150 100 150s60 30 100 20 60-70 100-70 60 40 100 30 60-80 100-90 100 30 140-10" stroke="#0c3b33" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 210c50-6 70-20 110-22s70 14 110 8 70-30 110-34 80 20 120 12 110-20 190-40" stroke="#9bd45a" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <circle cx="500" cy="40" r="6" fill="#0c3b33" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div class="axis"><span>15 Nov</span><span>22 Nov</span><span>29 Nov</span><span>6 Dec</span><span>14 Dec</span></div>
+      </div>
+      <div class="panel">
+        <h2>Latest payments</h2>
+        <table>
+          <tr><td><i style="background:#e6e9ff;color:#4338ca">AC</i>Acme Studio<small>Invoice 2041</small></td><td>$4,200.00</td></tr>
+          <tr><td><i style="background:#dff5ec;color:#0e7c66">HB</i>Harbor Books<small>Subscription</small></td><td>$129.00</td></tr>
+          <tr><td><i style="background:#fde8df;color:#c2410c">KM</i>Kite Mobility<small>Invoice 2040</small></td><td>$12,870.00</td></tr>
+          <tr><td><i style="background:#fdf3c8;color:#a16207">SL</i>Sun Labs<small>Top up</small></td><td>$900.00</td></tr>
+          <tr><td><i style="background:#e3eee9;color:#0c3b33">NV</i>Nova Foods<small>Invoice 2039</small></td><td>$2,314.50</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="three">
+      <div class="panel">
+        <h2>Payment methods</h2>
+        <div class="m"><span>Card</span><u><s style="width:62%"></s></u><b>62%</b></div>
+        <div class="m"><span>Bank transfer</span><u><s style="width:24%;background:#0e7c66"></s></u><b>24%</b></div>
+        <div class="m"><span>Wallet</span><u><s style="width:14%;background:#9bd45a"></s></u><b>14%</b></div>
+      </div>
+      <div class="panel">
+        <h2>Top customers</h2>
+        <div class="who"><i style="background:#fde8df;color:#c2410c">KM</i><span>Kite Mobility<small>18 payments</small></span><b>$41,200</b></div>
+        <div class="who"><i style="background:#e6e9ff;color:#4338ca">OR</i><span>Orbit Travel<small>9 payments</small></span><b>$22,950</b></div>
+        <div class="who"><i style="background:#e6e9ff;color:#4338ca">AC</i><span>Acme Studio<small>6 payments</small></span><b>$14,800</b></div>
+      </div>
+      <div class="panel pay">
+        <h2>Next payout <span>Thu, 17 Dec</span></h2>
+        <strong>$18,640.00</strong>
+        <p>To Northwind LLC •• 5521</p>
+        <div>See payouts</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
