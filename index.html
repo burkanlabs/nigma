@@ -11,97 +11,15 @@
 </head>
 <body>
 <div id="app">
-  <aside id="side" aria-label="Pages">
-    <div class="side-head">
-      <button id="doc-btn" class="doc-btn" aria-haspopup="menu" title="Documents">
-        <svg class="logo" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="9" height="13" rx="1.5"/><rect x="15" y="5.5" width="5.5" height="7" rx="1.5"/><path d="M15 16.5h5.5M3.5 2.8h5"/></svg>
-        <span id="doc-name">Nigma</span>
-        <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>
-      </button>
-      <button id="side-close" class="icon-btn" title="Hide panel">
-        <svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M6.5 3v10"/></svg>
-      </button>
-    </div>
-    <div class="side-scroll">
-      <div class="label">Pages</div>
-      <div id="pages" class="list" role="listbox"></div>
-      <div class="label">Frames</div>
-      <div id="frames" class="list" role="listbox"></div>
-    </div>
-  </aside>
+  <nigma-sidebar></nigma-sidebar>
   <div id="scrim"></div>
-
   <main id="stage">
-    <div id="canvas" tabindex="0" aria-label="Canvas">
-      <div id="world"></div>
-      <div id="over"></div>
-    </div>
-    <div id="empty" hidden>
-      <div class="empty-title">No designs yet</div>
-      <div class="empty-text">Ask your agent to draw in a <code>nigma/</code> folder.</div>
-    </div>
-
-    <div class="hud hud-left">
-      <button id="side-open" class="pill" title="Pages">
-        <svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M6.5 3v10"/></svg>
-        <span id="page-name"></span>
-      </button>
-    </div>
-
-    <div class="hud hud-right">
-      <button id="threads-btn" class="pill" title="Comments">
-        <svg viewBox="0 0 16 16"><path d="M13.5 7.6c0 2.8-2.5 5-5.5 5-.8 0-1.6-.2-2.3-.4L2.8 13l.7-2.4c-.6-.9-1-1.900-1-3 0-2.800 2.500-5 5.500-5s5.500 2.200 5.500 5Z"/></svg>
-        <span id="threads-count"></span>
-      </button>
-      <button id="export-btn" class="pill" title="Export" aria-haspopup="menu">
-        <svg viewBox="0 0 16 16"><path d="M8 2.500v7.500M5 7l3 3 3-3M3 12.500h10"/></svg>
-        <span class="wide">Export</span>
-      </button>
-      <button id="zoom-btn" class="pill zoom" title="Zoom" aria-haspopup="menu">
-        <span id="zoom-text">100%</span>
-        <svg class="chev" viewBox="0 0 16 16"><path d="M4.500 6.500 8 10l3.500-3.500"/></svg>
-      </button>
-    </div>
-
-    <div class="hud toolbar" role="toolbar">
-      <button data-tool="move" class="tool on" title="Move (V)">
-        <svg viewBox="0 0 16 16"><path d="M3.500 2.500 12.500 7 8.600 8.500 7 12.500Z"/></svg>
-      </button>
-      <button data-tool="comment" class="tool" title="Comment (C)">
-        <svg viewBox="0 0 16 16"><path d="M13.500 7.600c0 2.800-2.500 5-5.500 5-.8 0-1.600-.2-2.300-.4L2.800 13l.7-2.400c-.6-.9-1-1.900-1-3 0-2.800 2.500-5 5.500-5s5.500 2.200 5.500 5Z"/></svg>
-      </button>
-      <span class="sep"></span>
-      <button id="prev-btn" class="tool" title="Previous frame (Shift+N)">
-        <svg viewBox="0 0 16 16"><path d="M9.500 4 5.500 8l4 4"/></svg>
-      </button>
-      <button id="next-btn" class="tool" title="Next frame (N)">
-        <svg viewBox="0 0 16 16"><path d="m6.500 4 4 4-4 4"/></svg>
-      </button>
-      <button id="fit-btn" class="tool" title="Zoom to fit (Shift+1)">
-        <svg viewBox="0 0 16 16"><path d="M2.500 6V3.500a1 1 0 0 1 1-1H6M10 2.500h2.500a1 1 0 0 1 1 1V6M13.500 10v2.500a1 1 0 0 1-1 1H10M6 13.500H3.500a1 1 0 0 1-1-1V10"/></svg>
-      </button>
-    </div>
-
-    <div id="toasts"></div>
+    <nigma-canvas></nigma-canvas>
+    <nigma-hud></nigma-hud>
   </main>
-
-  <aside id="threads" aria-label="Comments" hidden>
-    <div class="side-head">
-      <span class="head-title">Comments</span>
-      <button id="resolved-btn" class="text-btn" aria-pressed="false">Resolved</button>
-      <button id="threads-close" class="icon-btn" title="Close">
-        <svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg>
-      </button>
-    </div>
-    <div id="thread-list" class="side-scroll"></div>
-    <div id="comments-error" class="side-note warn" hidden>comments.json is broken. Not saving.</div>
-    <div id="tell-row" class="side-foot" hidden>
-      <button id="tell-btn" class="btn primary">Send to agent</button>
-      <div id="tell-none" class="side-note" hidden>No agent session in this project</div>
-    </div>
-  </aside>
+  <nigma-comments hidden></nigma-comments>
 </div>
 <div id="menu" class="menu" role="menu" hidden></div>
-<script src="nigma.js"></script>
+<script type="module" src="ui/app.js"></script>
 </body>
 </html>

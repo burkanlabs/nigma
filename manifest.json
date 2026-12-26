@@ -2,5 +2,5 @@
   "name": "Nigma",
   "icon": "icon.svg",
   "view": "full",
-  "run": "python3 worker.py"
+  "run": "./run.sh"
 }

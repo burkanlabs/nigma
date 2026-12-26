@@ -1,59 +1,64 @@
 # Nigma
 
-Nigma is a design canvas for Sadeem. Your agent draws screens, flows and diagrams as plain HTML and SVG files; you look at them on an infinite canvas, zoom around, leave comments and export.
+Nigma is an agent-first design canvas for [Sadeem](https://sadeem.ai). Your coding agents draw screens, flows, and diagrams in `~/nigma/` (or freeze live React/shadcn/Tailwind routes with `nigma capture`); you zoom, comment, and export PNG, PDF, SVG, or HTML from desktop or phone.
 
-It's also the reference for a full-size Sadeem plugin. `index.html` is the page, `worker.py` is the script (Python 3, standard library only), and the two talk through `sadeem pub` and `sadeem sub`. If you want a smaller starting point, the Hello plugin on the [plugins docs page](../../server/app/views/docs/pages/_plugins.html.erb) is three short files.
+Nigma is also the **reference Sadeem folder plugin**. If you want to build your own plugin, read the four files below to see every pattern in action.
 
-## Install
+## How a Sadeem Plugin Works
+
+A Sadeem folder plugin lives in `~/.sadeem/plugins/<id>/` and needs only four things:
+
+| Piece | File in Nigma | What it does |
+| --- | --- | --- |
+| **Manifest** | `manifest.json` | Declares `name`, `icon`, `view` (`full`, `drawer`, or `popup`), and an optional `run` script (`./run.sh`). |
+| **Page + SDK** | `index.html`, `ui/*.js` | Served over Sadeem's E2EE stream in a sandbox frame. Loads `/.sadeem/sdk.js` for `sadeem.pub`, `sadeem.sub`, and `sadeem.theme`. Zero bundler - native Web Components. |
+| **Worker** | `run.sh` -> `src/worker.ts` | Watches `~/nigma/`, writes static output into `data/` (atomic rename), and talks to the page via `sadeem pub` / `sadeem sub`. |
+| **Agent Skill** | `SKILL.md` | Printed by `sadeem help nigma` so any coding agent learns the plugin and CLI automatically. |
+
+### Key Patterns Used Here
+
+- **Files for bulk data, events for hints:** Frames and split JSON indexes live in `data/` (fetched over E2EE). `sadeem pub` carries only small JSON messages (`nigma.changed`, `nigma.open`, `nigma.req` / `nigma.res`).
+- **Machine + instance check:** Events reach all online machines of an account. The worker checks `ev.machine === ~/.sadeem/machine.id` and validates a random per-start `instance` nonce on every write order.
+- **No sensitive data in state:** Designs and comments stay in local files (`~/nigma/`), never in `sadeem set`.
+- **Event-driven sessions:** Subscribes to `session.*` instead of polling `sadeem session ls`.
+
+## Install & Use
 
 ```sh
-git clone https://github.com/burkanlabs/nigma ~/.sadeem/plugins/nigma
+sadeem plugins install https://github.com/burkanlabs/nigma
 ```
 
-Then open the Plugins page in the app and turn Nigma on. It gets its own button in the left rail. To teach your agent the file format, copy `SKILL.md` into its skills folder, for example `~/.claude/skills/nigma/SKILL.md`.
+1. Open the **Plugins** page in Sadeem and turn **Nigma** on. It appears in the left rail.
+2. Link the agent CLI (optional): `ln -sf ~/.sadeem/plugins/nigma/bin/nigma ~/.local/bin/nigma`
+3. Ask any agent to run `sadeem help nigma` and draw a screen.
 
-`dev-tools/` is only for working on Nigma itself. The app doesn't use it.
+```sh
+nigma status                                             # Check ~/nigma/ and browser
+nigma init acme mobile-v2 01-auth                        # Scaffold project -> file -> page
+nigma check                                              # Validate frames, assets, fonts
+nigma render sample/product-design/01-mobile-app/01-welcome
+nigma capture http://localhost:5173/settings --to acme/web/01-main/settings
+nigma import ./design.fig --to acme/imported             # Import .fig, .pdf, .svg, .png
+nigma export sample/product-design/01-mobile-app/01-welcome --format png
+```
 
-## Use
+## File Map
 
-Ask your agent for a design. It writes frames to `<project>/nigma/<page>/<frame>.html` (`SKILL.md` has the format). The worker picks up the `nigma/` folder in the working folder of each session, plus any folder an agent points it at with `sadeem pub nigma.open`. `sample/` is a document that's there from the start, so the canvas isn't empty the first time you open it.
+- `manifest.json`, `icon.svg`, `run.sh`: plugin entrypoints.
+- `index.html`, `nigma.css`, `ui/`: zero-bundler Web Components (`store.js`, `sidebar.js`, `canvas.js`, `comments.js`, `hud.js`).
+- `src/`: Bun + TypeScript worker, frame compiler, zero-config Chrome/CDP renderer, importer (`.fig`/PDF/SVG/image), exporter, and CLI.
+- `sample/`: starter project seeded into `~/nigma/sample/` on first run.
+- `dev-tools/serve.ts`: local dev server (`bun run dev` -> `http://127.0.0.1:5311/`).
+- `tests/`: unit tests (`bun test`).
 
-| To | Do this |
-| --- | --- |
-| Pan | Drag, scroll, Space + drag, middle button, or one finger |
-| Zoom | Ctrl/Cmd + scroll, pinch, `+` and `-`; Ctrl/Cmd `0` for 100% |
-| Zoom to fit, or to the selection | `Shift+1`, `Shift+2`, or double-click a frame |
-| Go to the next or previous frame | `N` and `Shift+N`, or the arrow keys |
-| Go to the next or previous page | `PageDown`, `PageUp` |
-| Comment | `C`, click, type, Enter. `V` or Esc gets you back |
+## Browser Rendering
 
-Comments are saved in `<project>/nigma/comments.json`. **Send to agent** tells the project's agent session to read them. It only ever prompts a session that runs an agent CLI (`claude`, `codex`, `agy`, `opencode`), never a shell or another program, and the prompt is fixed text with no path in it. If `comments.json` isn't valid JSON, Nigma says so and leaves the file alone; fix the file and comments work again.
+PNG/PDF export, `nigma render`, and `nigma capture` auto-detect Chrome, Chromium, Brave, or Edge on Linux and macOS with zero setup. To use a remote browser instead, set `NIGMA_CDP_URL` or `NIGMA_BROWSER_WS`.
 
-Exports go to `<project>/nigma/exports/`. HTML and SVG always work. PNG and PDF need Chrome or Chromium on the machine.
+## Development
 
-## Files
-
-- `manifest.json`, `icon.svg`, `index.html`, `nigma.css`, `nigma.js`: the page.
-- `worker.py`: finds and watches the documents, writes `data/index.json` and `data/f/<hash>.html` (to a temporary file first, then a rename), and publishes `nigma.changed`.
-- `data/`: generated by the worker. Safe to delete.
-- `dev-tools/`: for working on Nigma itself, not part of the plugin. `python3 dev-tools/serve.py` serves the page at `http://127.0.0.1:5311/` with a small stand-in for `/.sadeem/sdk.js` and a fake `sadeem` CLI.
-
-## Events
-
-| Topic | From | Data |
-| --- | --- | --- |
-| `nigma.changed` | worker | `{ rev, focus? }`: read `data/index.json` again |
-| `nigma.open` | agent | `{ path }`: show this frame, page or document |
-| `nigma.hello` | page | `{}`: the worker writes the index again |
-| `nigma.comment` | page | `{ op: add, reply, resolve, reopen, delete; doc, id, page?, frame?, x?, y?, text? }` |
-| `nigma.export` | page | `{ id, doc, page, frame, format }` |
-| `nigma.exported` | worker | `{ id, ok, url?, path?, name?, error? }` |
-| `nigma.tell` | page | `{ doc }`: prompt the agent session about open comments |
-| `nigma.told` | worker | `{ doc, ok, error? }` |
-| `nigma.failed` | worker | `{ topic, doc, id, error }`: the worker couldn't do what the page asked |
-
-The worker subscribes with `sadeem sub 'nigma.*'`.
-
-Events reach every machine on your account, so the worker is careful about which ones it obeys. It ignores any event whose `machine` isn't its own (the ID in `~/.sadeem/machine.id`). On top of that, the page puts `to` (the `instance` value from `data/index.json`) in `nigma.comment`, `nigma.export` and `nigma.tell`, and the worker drops those three unless `to` is its own instance. Any script that acts on events should make the same machine check.
-
-Nigma doesn't use state.
+```sh
+bun install
+bun test
+bun run dev
+```

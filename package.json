@@ -1,0 +1,21 @@
+{
+  "name": "nigma",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "nigma": "./bin/nigma"
+  },
+  "scripts": {
+    "worker": "bun run src/worker.ts",
+    "cli": "bun run src/cli.ts",
+    "dev": "bun run dev-tools/serve.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "fzstd": "0.1.1",
+    "jszip": "3.10.1",
+    "kiwi-schema": "0.5.0",
+    "playwright-core": "1.66.1"
+  }
+}
