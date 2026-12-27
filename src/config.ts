@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
 export const PLUGIN_DIR = resolve(import.meta.dir, "..");
-export const DATA_DIR = join(PLUGIN_DIR, "data");
+export const DATA_DIR = process.env.SADEEM_PLUGIN_DATA || join(PLUGIN_DIR, "data");
 export const FRAMES_CACHE_DIR = join(DATA_DIR, "f");
 export const THUMBS_CACHE_DIR = join(DATA_DIR, "t");
 export const FILES_CACHE_DIR = join(DATA_DIR, "files");
@@ -14,7 +14,8 @@ export const NIGMA_HOME = resolve(
   process.env.NIGMA_HOME || join(homedir(), "nigma")
 );
 
-export const SADEEM_DIR = join(homedir(), ".sadeem");
+export const SADEEM_DIR =
+  process.env.SADEEM_PROFILE_DIR || join(homedir(), ".sadeem", "profiles", "default");
 export const MACHINE_ID_PATH = join(SADEEM_DIR, "machine.id");
 
 export const DEFAULT_BROWSER_WS =
