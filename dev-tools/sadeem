@@ -29,7 +29,7 @@ elif args[:1] == ["sub"]:
 elif args[:2] == ["session", "ls"]:
     path = os.environ.get("NIGMA_DEV_SESSIONS")
     print(open(path).read() if path and os.path.exists(path) else "[]")
-elif args[:2] == ["session", "prompt"]:
+elif args[:2] == ["session", "write"]:
     post("/__bus/pub", {"topic": "dev.prompt", "data": {"session": args[2], "text": " ".join(args[3:])}})
 else:
     sys.exit(2)
