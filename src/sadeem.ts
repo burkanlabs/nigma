@@ -77,13 +77,13 @@ export async function promptAgentSession(
   const message = `Open Nigma comments are waiting on ${safeTarget}. Run \`nigma comments ${safeTarget} --open\`, update the frames, reply with \`nigma reply\`, and run \`nigma render\` to verify.`;
   try {
     const proc = Bun.spawn(
-      ["sadeem", "session", "prompt", sessionId, message],
+      ["sadeem", "session", "write", sessionId, message],
       { stdout: "pipe", stderr: "pipe" }
     );
     const code = await proc.exited;
     if (code === 0) return { ok: true };
     const err = await new Response(proc.stderr).text();
-    return { ok: false, error: err.trim() || `sadeem session prompt exited ${code}` };
+    return { ok: false, error: err.trim() || `sadeem session write exited ${code}` };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
   }
