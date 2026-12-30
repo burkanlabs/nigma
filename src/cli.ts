@@ -19,26 +19,26 @@ import {
 } from "./library.ts";
 import { sadeemPub } from "./sadeem.ts";
 
-const HELP = `nigma - agent design CLI for Sadeem (library: ${NIGMA_HOME})
+const HELP = `sadeem nigma - agent design CLI for Sadeem (library: ${NIGMA_HOME})
 
 Usage:
-  nigma init <project> [file] [page]          Create a new project scaffold with tokens.css
-  nigma list [--json]                         List projects, files, pages, frames, and open comments
-  nigma check [project[/file[/page[/frame]]]] Validate frames, assets, fonts, and components
-  nigma render <target> [--out <path>] [--scale 2]
-                                              Render frame(s) to PNG so you can visually inspect them
-  nigma capture <url> --to <project/file/page/frame> [--width 1440] [--height 900] [--wait <sel>] [--dark] [--full]
-                                              Freeze a live app route (shadcn/React/Tailwind/Rails) into a static frame
-  nigma import <path> --to <project/file[/page]>
-                                              Import .fig, .pdf, .svg, .png, .jpg, or .webp
-  nigma export <target> --format png|pdf|svg|html [--out <dir>]
-                                              Export a frame or page
-  nigma comments [project/file] [--open] [--json]
-                                              Read comment threads
-  nigma reply <project/file> <thread-id> <text>
-                                              Append an agent reply to a comment thread
-  nigma open <project/file[/page[/frame]]>    Focus the Nigma canvas on this target
-  nigma status                                Check library path and browser renderer status
+  sadeem nigma init <project> [file] [page]          Create a new project scaffold with tokens.css
+  sadeem nigma list [--json]                         List projects, files, pages, frames, and open comments
+  sadeem nigma check [project[/file[/page[/frame]]]] Validate frames, assets, fonts, and components
+  sadeem nigma render <target> [--out <path>] [--scale 2]
+                                                     Render frame(s) to PNG so you can visually inspect them
+  sadeem nigma capture <url> --to <project/file/page/frame> [--width 1440] [--height 900] [--wait <sel>] [--dark] [--full]
+                                                     Freeze a live app route (shadcn/React/Tailwind/Rails) into a static frame
+  sadeem nigma import <path> --to <project/file[/page]>
+                                                     Import .fig, .pdf, .svg, .png, .jpg, or .webp
+  sadeem nigma export <target> --format png|pdf|svg|html [--out <dir>]
+                                                     Export a frame or page
+  sadeem nigma comments [project/file] [--open] [--json]
+                                                     Read comment threads
+  sadeem nigma reply <project/file> <thread-id> <text>
+                                                     Append an agent reply to a comment thread
+  sadeem nigma open <project/file[/page[/frame]]>    Focus the Nigma canvas on this target
+  sadeem nigma status                                Check library path and browser renderer status
 `;
 
 function parseFlags(argv: string[]): { pos: string[]; flags: Record<string, string | boolean> } {
@@ -149,7 +149,7 @@ async function main() {
 
   if (cmd === "init") {
     const projectId = safeId(pos[0] || "");
-    if (!projectId) throw new Error("Usage: nigma init <project> [file] [page]");
+    if (!projectId) throw new Error("Usage: sadeem nigma init <project> [file] [page]");
     const fileId = safeId(pos[1] || "design");
     const pageId = safeId(pos[2] || "01-screens");
 
@@ -210,7 +210,7 @@ async function main() {
       return;
     }
     if (projects.length === 0) {
-      console.log(`No projects in ${NIGMA_HOME}. Run: nigma init <project>`);
+      console.log(`No projects in ${NIGMA_HOME}. Run: sadeem nigma init <project>`);
       return;
     }
     for (const p of projects) {
@@ -256,7 +256,7 @@ async function main() {
 
   if (cmd === "render") {
     const target = pos[0];
-    if (!target) throw new Error("Usage: nigma render <project/file/page[/frame]> [--out <path>] [--scale 2]");
+    if (!target) throw new Error("Usage: sadeem nigma render <project/file/page[/frame]> [--out <path>] [--scale 2]");
     const items = collectFrames(target);
     if (items.length === 0) throw new Error("No frames matched target.");
     const scale = Number(flags.scale) || 2;
@@ -286,7 +286,7 @@ async function main() {
     const to = typeof flags.to === "string" ? flags.to : "";
     if (!url || !to) {
       throw new Error(
-        "Usage: nigma capture <url> --to <project/file/page/frame> [--width 1440] [--height 900] [--wait <sel>] [--dark] [--full]"
+        "Usage: sadeem nigma capture <url> --to <project/file/page/frame> [--width 1440] [--height 900] [--wait <sel>] [--dark] [--full]"
       );
     }
     const parts = to.split("/").filter(Boolean);
@@ -330,7 +330,7 @@ async function main() {
     const src = pos[0];
     const to = typeof flags.to === "string" ? flags.to : "";
     if (!src || !to) {
-      throw new Error("Usage: nigma import <file.fig|pdf|svg|png> --to <project/file[/page]>");
+      throw new Error("Usage: sadeem nigma import <file.fig|pdf|svg|png> --to <project/file[/page]>");
     }
     const parts = to.split("/").filter(Boolean);
     if (parts.length < 2) {
@@ -354,7 +354,7 @@ async function main() {
     const target = pos[0];
     const format = (typeof flags.format === "string" ? flags.format : "png") as ExportFormat;
     const outDir = typeof flags.out === "string" ? resolve(flags.out) : undefined;
-    if (!target) throw new Error("Usage: nigma export <project/file/page[/frame]> --format png|pdf|svg|html [--out <dir>]");
+    if (!target) throw new Error("Usage: sadeem nigma export <project/file/page[/frame]> --format png|pdf|svg|html [--out <dir>]");
 
     const m = resolveTarget(target);
     if (!m.file || !m.page) throw new Error("Target must include at least <project>/<file>/<page>.");
@@ -423,7 +423,7 @@ async function main() {
     const [fileSpec, threadId, ...msgParts] = pos;
     const text = msgParts.join(" ").trim();
     if (!fileSpec || !threadId || !text) {
-      throw new Error("Usage: nigma reply <project/file> <thread-id> <text>");
+      throw new Error("Usage: sadeem nigma reply <project/file> <thread-id> <text>");
     }
     const m = resolveTarget(fileSpec);
     if (!m.file) throw new Error("Specify <project>/<file>.");
@@ -443,7 +443,7 @@ async function main() {
 
   if (cmd === "open") {
     const target = pos[0];
-    if (!target) throw new Error("Usage: nigma open <project/file[/page[/frame]]>");
+    if (!target) throw new Error("Usage: sadeem nigma open <project/file[/page[/frame]]>");
     const parts = target.split("/").filter(Boolean);
     const ok = await sadeemPub("nigma.open", {
       project: parts[0],
@@ -456,7 +456,7 @@ async function main() {
     return;
   }
 
-  throw new Error(`Unknown command: ${cmd}. Run \`nigma --help\`.`);
+  throw new Error(`Unknown command: ${cmd}. Run \`sadeem nigma --help\`.`);
 }
 
 main().catch((err) => {

@@ -6,41 +6,46 @@ Nigma is also the **reference Sadeem folder plugin**. If you want to build your 
 
 ## How a Sadeem Plugin Works
 
-A Sadeem folder plugin lives in `~/.sadeem/plugins/<id>/` and needs only four things:
+A Sadeem folder plugin lives in `~/.sadeem/plugins/<id>/` and has up to five parts:
 
 | Piece | File in Nigma | What it does |
 | --- | --- | --- |
 | **Manifest** | `manifest.json` | Declares `name`, `icon`, `view` (`full`, `drawer`, or `popup`), and an optional `run` script (`./run.sh`). |
 | **Page + SDK** | `index.html`, `ui/*.js` | Served over Sadeem's E2EE stream in a sandbox frame. Loads `/.sadeem/sdk.js` for `sadeem.pub`, `sadeem.sub`, and `sadeem.theme`. Zero bundler - native Web Components. |
-| **Worker** | `run.sh` -> `src/worker.ts` | Watches `~/nigma/`, writes static output into `data/` (atomic rename), and talks to the page via `sadeem pub` / `sadeem sub`. |
+| **Worker** | `run.sh` -> `src/worker.ts` | Watches `~/nigma/`, writes static output into `$SADEEM_PLUGIN_DATA` (atomic rename; the page reads it at `data/`), and talks to the page via `sadeem pub` / `sadeem sub`. |
 | **Agent Skill** | `SKILL.md` | Printed by `sadeem help nigma` so any coding agent learns the plugin and CLI automatically. |
+| **Command** | `bin/nigma` -> `src/cli.ts` | `sadeem nigma <arguments>` runs this file while the plugin is on. No link on the `PATH`. |
 
 ### Key Patterns Used Here
 
-- **Files for bulk data, events for hints:** Frames and split JSON indexes live in `data/` (fetched over E2EE). `sadeem pub` carries only small JSON messages (`nigma.changed`, `nigma.open`, `nigma.req` / `nigma.res`).
-- **Machine + instance check:** Events reach all online machines of an account. The worker checks `ev.machine === ~/.sadeem/machine.id` and validates a random per-start `instance` nonce on every write order.
+- **Files for bulk data, events for hints:** Frames and split JSON indexes live in `$SADEEM_PLUGIN_DATA` (the page fetches them at `data/`, over E2EE). `sadeem pub` carries only small JSON messages (`nigma.changed`, `nigma.open`, `nigma.req` / `nigma.res`).
+- **Machine + instance check:** Events reach all online machines of an account. The worker checks `ev.machine` against the ID in `$SADEEM_PROFILE_DIR/machine.id` and validates a random per-start `instance` nonce on every write order.
 - **No sensitive data in state:** Designs and comments stay in local files (`~/nigma/`), never in `sadeem set`.
 - **Event-driven sessions:** Subscribes to `session.*` instead of polling `sadeem session ls`.
+- **Nothing outside the folder:** Nigma writes only in its own folder (`node_modules/` on the first start), in `$SADEEM_PLUGIN_DATA` (compiled frames, thumbnails, exports) and in `~/nigma/`, the library of the user. It puts no link on the `PATH`, changes no shell profile and installs nothing for the whole machine.
 
 ## Install & Use
 
 ```sh
-sadeem plugins install https://github.com/burkanlabs/nigma
+sadeem plugin install https://github.com/burkanlabs/nigma
 ```
 
 1. Open the **Plugins** page in Sadeem and turn **Nigma** on. It appears in the left rail.
-2. Link the agent CLI (optional): `ln -sf ~/.sadeem/plugins/nigma/bin/nigma ~/.local/bin/nigma`
-3. Ask any agent to run `sadeem help nigma` and draw a screen.
+2. Ask any agent to run `sadeem help nigma` and draw a screen.
+
+Nigma needs [Bun](https://bun.sh) on the machine. `sadeem nigma <command>` is the CLI, for you and for agents:
 
 ```sh
-nigma status                                             # Check ~/nigma/ and browser
-nigma init acme mobile-v2 01-auth                        # Scaffold project -> file -> page
-nigma check                                              # Validate frames, assets, fonts
-nigma render sample/product-design/01-mobile-app/01-welcome
-nigma capture http://localhost:5173/settings --to acme/web/01-main/settings
-nigma import ./design.fig --to acme/imported             # Import .fig, .pdf, .svg, .png
-nigma export sample/product-design/01-mobile-app/01-welcome --format png
+sadeem nigma status                                             # Check ~/nigma/ and browser
+sadeem nigma init acme mobile-v2 01-auth                        # Scaffold project -> file -> page
+sadeem nigma check                                              # Validate frames, assets, fonts
+sadeem nigma render sample/product-design/01-mobile-app/01-welcome
+sadeem nigma capture http://localhost:5173/settings --to acme/web/01-main/settings
+sadeem nigma import ./design.fig --to acme/imported             # Import .fig, .pdf, .svg, .png
+sadeem nigma export sample/product-design/01-mobile-app/01-welcome --format png
 ```
+
+`sadeem nigma` and `sadeem plugin` need the Sadeem daemon v45 or newer (`sadeem update`). Before v45, the commands are `sadeem plugins install` and `~/.sadeem/plugins/nigma/bin/nigma <command>`. Do not link that file into a directory of your `PATH`: a plugin changes nothing outside its folder.
 
 ## File Map
 
@@ -53,7 +58,7 @@ nigma export sample/product-design/01-mobile-app/01-welcome --format png
 
 ## Browser Rendering
 
-PNG/PDF export, `nigma render`, and `nigma capture` auto-detect Chrome, Chromium, Brave, or Edge on Linux and macOS with zero setup. To use a remote browser instead, set `NIGMA_CDP_URL` or `NIGMA_BROWSER_WS`.
+PNG/PDF export, `sadeem nigma render`, and `sadeem nigma capture` auto-detect Chrome, Chromium, Brave, or Edge on Linux and macOS with zero setup. To use a remote browser instead, set `NIGMA_CDP_URL` or `NIGMA_BROWSER_WS`.
 
 ## Development
 

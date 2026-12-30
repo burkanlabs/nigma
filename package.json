@@ -3,9 +3,6 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "bin": {
-    "nigma": "./bin/nigma"
-  },
   "scripts": {
     "worker": "bun run src/worker.ts",
     "cli": "bun run src/cli.ts",
