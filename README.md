@@ -45,7 +45,7 @@ sadeem nigma import ./design.fig --to acme/imported             # Import .fig, .
 sadeem nigma export sample/product-design/01-mobile-app/01-welcome --format png
 ```
 
-`sadeem nigma` and `sadeem plugin` need the Sadeem daemon v45 or newer (`sadeem update`). Before v45, the commands are `sadeem plugins install` and `~/.sadeem/plugins/nigma/bin/nigma <command>`. Do not link that file into a directory of your `PATH`: a plugin changes nothing outside its folder.
+`sadeem nigma` needs the Sadeem daemon v45 or newer (`sadeem update`). Do not link `bin/nigma` into a directory of your `PATH`: a plugin changes nothing outside its folder.
 
 ## File Map
 

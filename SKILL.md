@@ -6,7 +6,7 @@ description: Agent-first design canvas for Sadeem. Draw screens in ~/nigma/, cap
 # Nigma - Design Canvas for Agents
 
 Nigma lives centrally in `~/nigma/` using Figma's 4-level hierarchy: `project -> file -> page -> frame`.
-Use `sadeem nigma <command>` for every workflow: inspect your own renders, capture live app routes (`shadcn`/React/Tailwind), import assets, and reply to comments. Sadeem runs the command of this plugin, so nothing goes on your `PATH`. On a Sadeem daemon before v45, use `~/.sadeem/plugins/nigma/bin/nigma <command>`.
+Use `sadeem nigma <command>` for every workflow: inspect your own renders, capture live app routes (`shadcn`/React/Tailwind), import assets, and reply to comments. Sadeem runs the command of this plugin, so nothing goes on your `PATH`.
 
 ## Directory Model
 
