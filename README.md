@@ -1,6 +1,6 @@
 # Nigma
 
-Nigma is an agent-first design canvas for [Sadeem](https://sadeem.ai). Your coding agents draw screens, flows, and diagrams in `~/nigma/` (or freeze live React/shadcn/Tailwind routes with `nigma capture`); you zoom, comment, and export PNG, PDF, SVG, or HTML from desktop or phone.
+Nigma is an agent-first design canvas for [Sadeem](https://sadeem.ai). Your coding agents draw screens, flows, and diagrams in `~/nigma/` (or capture a live web page with `sadeem nigma capture`); you zoom, comment, and export PNG, PDF, SVG, or HTML from desktop or phone.
 
 Nigma is also the **reference Sadeem folder plugin**. If you want to build your own plugin, read the four files below to see every pattern in action.
 
@@ -41,7 +41,7 @@ sadeem nigma init acme mobile-v2 01-auth                        # Scaffold proje
 sadeem nigma check                                              # Validate frames, assets, fonts
 sadeem nigma render sample/product-design/01-mobile-app/01-welcome
 sadeem nigma capture http://localhost:5173/settings --to acme/web/01-main/settings
-sadeem nigma import ./design.fig --to acme/imported             # Import .fig, .pdf, .svg, .png
+sadeem nigma import ./design.pdf --to acme/imported             # Import .pdf, .svg, .png (.fig in part: no component instances)
 sadeem nigma export sample/product-design/01-mobile-app/01-welcome --format png
 ```
 
@@ -51,7 +51,7 @@ sadeem nigma export sample/product-design/01-mobile-app/01-welcome --format png
 
 - `manifest.json`, `icon.svg`, `run.sh`: plugin entrypoints.
 - `index.html`, `nigma.css`, `ui/`: zero-bundler Web Components (`store.js`, `sidebar.js`, `canvas.js`, `comments.js`, `hud.js`).
-- `src/`: Bun + TypeScript worker, frame compiler, zero-config Chrome/CDP renderer, importer (`.fig`/PDF/SVG/image), exporter, and CLI.
+- `src/`: Bun + TypeScript worker, frame compiler, zero-config Chrome/CDP renderer, importer (PDF/SVG/image, `.fig` in part), exporter, and CLI.
 - `sample/`: starter project seeded into `~/nigma/sample/` on first run.
 - `dev-tools/serve.ts`: local dev server (`bun run dev` -> `http://127.0.0.1:5311/`).
 - `tests/`: unit tests (`bun test`).

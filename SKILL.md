@@ -1,12 +1,12 @@
 ---
 name: nigma
-description: Agent-first design canvas for Sadeem. Draw screens in ~/nigma/, capture live shadcn/app routes, import .fig/PDF/SVG/PNG, inspect PNG renders, and reply to human comments.
+description: Design canvas. Draw screens in ~/nigma/, capture any web page as a frame, import PDF, SVG and PNG files (Figma files in part), and reply to comments.
 ---
 
 # Nigma - Design Canvas for Agents
 
 Nigma lives centrally in `~/nigma/` using Figma's 4-level hierarchy: `project -> file -> page -> frame`.
-Use `sadeem nigma <command>` for every workflow: inspect your own renders, capture live app routes (`shadcn`/React/Tailwind), import assets, and reply to comments. Sadeem runs the command of this plugin, so nothing goes on your `PATH`.
+Use `sadeem nigma <command>` for every workflow: inspect your own renders, capture live web pages, import assets, and reply to comments. Sadeem runs the command of this plugin, so nothing goes on your `PATH`.
 
 ## Directory Model
 
@@ -34,11 +34,12 @@ Use `sadeem nigma <command>` for every workflow: inspect your own renders, captu
 - **Validate frames & assets:** `sadeem nigma check [project/file/page]`
 - **Inspect your own render (always do this before reporting):**
   `sadeem nigma render <project/file/page/frame>` -> prints the PNG path; read that image to verify layout, spacing, and text.
-- **Capture a live app screen (`shadcn`, React, Tailwind, Rails):**
+- **Capture a live web page (any URL that Chrome can open):**
   `sadeem nigma capture http://localhost:5173/design/settings --to <project/file/page/frame> --width 1440 --height 900 [--dark] [--full]`
   Freezes the rendered DOM, CSS, fonts, and images into a static frame with zero scripts.
-- **Import `.fig`, `.pdf`, `.svg`, or `.png`:**
-  `sadeem nigma import ./design.fig --to <project/file>`
+- **Import `.pdf`, `.svg`, `.png` or `.fig`:**
+  `sadeem nigma import ./design.pdf --to <project/file>`
+  A `.fig` file comes in only in part: frames, text, shapes and images. An instance of a component comes in as an empty box. For a design with components, export SVG or PNG from Figma and import that.
 - **Export PNG, PDF, SVG, or HTML:**
   `sadeem nigma export <project/file/page[/frame]> --format png|pdf|svg|html`
 - **Focus canvas on your work:**

@@ -28,9 +28,9 @@ Usage:
   sadeem nigma render <target> [--out <path>] [--scale 2]
                                                      Render frame(s) to PNG so you can visually inspect them
   sadeem nigma capture <url> --to <project/file/page/frame> [--width 1440] [--height 900] [--wait <sel>] [--dark] [--full]
-                                                     Freeze a live app route (shadcn/React/Tailwind/Rails) into a static frame
+                                                     Capture a live web page into a static frame
   sadeem nigma import <path> --to <project/file[/page]>
-                                                     Import .fig, .pdf, .svg, .png, .jpg, or .webp
+                                                     Import .pdf, .svg, .png, .jpg, .webp (.fig in part)
   sadeem nigma export <target> --format png|pdf|svg|html [--out <dir>]
                                                      Export a frame or page
   sadeem nigma comments [project/file] [--open] [--json]
