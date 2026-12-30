@@ -31,7 +31,7 @@ class NigmaCanvas extends HTMLElement {
       "div",
       { class: "empty", hidden: true },
       h("div", { class: "empty-title" }, "No frames yet"),
-      h("div", {}, "Run ", h("code", {}, "nigma init <project>"), " or ask your agent to draw in ", h("code", {}, "~/nigma/"), ".")
+      h("div", {}, "Run ", h("code", {}, "sadeem nigma init <project>"), " or ask your agent to draw in ", h("code", {}, "~/nigma/"), ".")
     );
     this.root.append(this.world, this.over, this.emptyEl);
     this.append(this.root);

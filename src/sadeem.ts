@@ -74,7 +74,7 @@ export async function promptAgentSession(
 ): Promise<{ ok: boolean; error?: string }> {
   // Security: fixed safe prompt text with sanitized project/file identifiers only
   const safeTarget = `${projectId}/${fileId}`.replace(/[^a-zA-Z0-9._/-]/g, "");
-  const message = `Open Nigma comments are waiting on ${safeTarget}. Run \`nigma comments ${safeTarget} --open\`, update the frames, reply with \`nigma reply\`, and run \`nigma render\` to verify.`;
+  const message = `Open Nigma comments are waiting on ${safeTarget}. Run \`sadeem nigma comments ${safeTarget} --open\`, update the frames, reply with \`sadeem nigma reply\`, and run \`sadeem nigma render\` to verify.`;
   try {
     const proc = Bun.spawn(
       ["sadeem", "session", "write", sessionId, message],

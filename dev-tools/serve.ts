@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
-import { PLUGIN_DIR, readMachineId } from "../src/config.ts";
+import { DATA_DIR, PLUGIN_DIR, readMachineId } from "../src/config.ts";
 
 const PORT = Number(process.env.NIGMA_DEV_PORT || 5311);
 const MACHINE = readMachineId({ optional: true }) || "mch_dev";
@@ -111,8 +111,10 @@ Bun.serve({
     }
 
     const rel = url.pathname === "/" ? "index.html" : url.pathname.replace(/^\/+/, "");
-    const full = join(PLUGIN_DIR, rel);
-    if (!full.startsWith(PLUGIN_DIR) || !existsSync(full)) {
+    // As Sadeem does: `data/` is the data folder of the plugin, which is not in the plugin folder.
+    const root = rel.startsWith("data/") ? DATA_DIR : PLUGIN_DIR;
+    const full = root === DATA_DIR ? join(DATA_DIR, rel.slice("data/".length)) : join(PLUGIN_DIR, rel);
+    if (!full.startsWith(root) || !existsSync(full)) {
       return new Response("Not found", { status: 404 });
     }
     const ext = extname(full).toLowerCase();

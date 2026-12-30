@@ -429,7 +429,7 @@ export function compileFrame(
       body = stripDangerousTags(body);
       // Warn about external <link> tags that won't load under strict CSP
       if (/<link\b[^>]*rel\s*=\s*["']stylesheet["']/i.test(body)) {
-        warnings.push("External <link rel=\"stylesheet\"> is blocked by frame CSP. Put shared styles in tokens.css or use nigma capture.");
+        warnings.push("External <link rel=\"stylesheet\"> is blocked by frame CSP. Put shared styles in tokens.css or use `sadeem nigma capture`.");
         body = body.replace(/<link\b[^>]*>/gi, "");
       }
       body = inlineLocalAssets(body, frame.dirPath, ctx, warnings);
